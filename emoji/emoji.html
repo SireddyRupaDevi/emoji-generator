@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced Emoji Generator</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #56ab2f, #a8e063);
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      text-align: center;
+      width: 380px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #56ab2f;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3f8f22;
+    }
+
+    #emojiOutput {
+      font-size: 72px;
+      margin-top: 25px;
+      animation: bounceFade 0.6s ease;
+    }
+
+    @keyframes bounceFade {
+      0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+      50% { transform: scale(1.2) rotate(5deg); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>🎭 Realistic Emoji Generator</h2>
+
+    <select id="emotion">
+      <option value="">-- Select Category --</option>
+
+      <!-- Basic -->
+      <option value="happy">Happy</option>
+      <option value="sad">Sad</option>
+      <option value="angry">Angry</option>
+      <option value="love">Love</option>
+
+      <!-- Daily -->
+      <option value="lazy">Lazy</option>
+      <option value="boring">Boring</option>
+      <option value="sleep">Sleep</option>
+      <option value="sleepy">Sleepy</option>
+      <option value="wake">Wake Up</option>
+
+      <!-- Mood -->
+      <option value="excited">Excited</option>
+      <option value="celebration">Celebration</option>
+      <option value="party">Party</option>
+      <option value="relaxed">Relaxed</option>
+      <option value="cool">Cool</option>
+
+      <!-- Emotional -->
+      <option value="thinking">Thinking</option>
+      <option value="confused">Confused</option>
+      <option value="nervous">Nervous</option>
+      <option value="crying">Crying</option>
+
+      <!-- Physical -->
+      <option value="hungry">Hungry</option>
+      <option value="sick">Sick</option>
+
+      <!-- NEW -->
+      <option value="agriculture">Agriculture</option>
+      <option value="nature">Nature</option>
+      <option value="friends">Friends</option>
+    </select>
+
+    <button onclick="generateEmoji()">Generate Emoji 🔊</button>
+
+    <div id="emojiOutput"></div>
+  </div>
+
+  <!-- Sound -->
+  
+
+  <script>
+    const emojis = {
+      happy: ["😊","😄","😁","🙂"],
+      sad: ["😢","😭","😞"],
+      angry: ["😠","😡","🤬"],
+      love: ["❤️","😍","💖"],
+
+      lazy: ["😪","🛋️","😴"],
+      boring: ["😐","😑","🥱"],
+      sleep: ["🛌","🌙","😴"],
+      sleepy: ["🥱","😪","😴"],
+      wake: ["⏰","🌅","☀️"],
+
+      excited: ["🤩","🔥","🙌"],
+      celebration: ["🎉","🎊","🥳"],
+      party: ["🥳","🎶","💃","🕺"],
+      relaxed: ["😌","🧘","🌿"],
+      cool: ["😎","🕶️","🤙"],
+
+      thinking: ["🤔","🧠","💭"],
+      confused: ["😕","🤨","😵"],
+      nervous: ["😬","😰","😓"],
+      crying: ["😭","😢","😿"],
+
+      hungry: ["🍔","🍕","🍟","🤤"],
+      sick: ["🤒","🤢","😷"],
+
+      agriculture: ["🌾","🚜","🌱","🌽","👨‍🌾"],
+      nature: ["🌳","🌸","🍃","🌈","⛰️","☀️"],
+      friends: ["👫","👯","🤝","💃","🕺","🥰"]
+    };
+    function playSound() {
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+
+  oscillator.type = "sine";   // smooth sound
+  oscillator.frequency.value = 600; // pitch
+
+  gainNode.gain.value = 0.2; // volume
+
+  oscillator.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+
+  oscillator.start();
+  oscillator.stop(audioCtx.currentTime + 0.15); // short pop sound
+}
+
+
+   function generateEmoji() {
+  const emotion = document.getElementById("emotion").value;
+  const output = document.getElementById("emojiOutput");
+
+  if (!emotion) {
+    output.innerText = "❗";
+    return;
+  }
+
+  const list = emojis[emotion];
+  const emoji = list[Math.floor(Math.random() * list.length)];
+
+  playSound(); // 🔊 SOUND HERE
+
+  // Restart animation
+  output.style.animation = "none";
+  output.offsetHeight;
+  output.style.animation = "bounceFade 0.6s ease";
+
+  output.innerText = emoji;
+}
+</script>
+</body>
+</html>
